@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仙阁 - 火影忍者手游组织招募</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #050510 0%, #0d0d25 50%, #050515 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: url('images/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-blend-mode: overlay;
+        }
+
+        /* 查克拉粒子背景 */
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .chakra-particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-30px) rotate(180deg); opacity: 0.3; }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 顶部横幅 */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, rgba(102, 51, 153, 0.3) 0%, transparent 100%);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .org-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #FFD700;
+            margin-bottom: 20px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .org-avatar:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
+        }
+
+        .org-name {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .org-slogan {
+            font-size: 1.5rem;
+            color: #87CEEB;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 组织信息卡片 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(60, 30, 90, 0.6) 0%, rgba(30, 30, 90, 0.6) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.6);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .card-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        /* 首领信息 */
+        .leader-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.2) 100%);
+            border: 2px solid #FFD700;
+            text-align: center;
+        }
+
+        .leader-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid #FFD700;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .leader-name {
+            font-size: 2rem;
+            color: #FFD700;
+            margin: 10px 0;
+        }
+
+        .leader-power {
+            font-size: 1.5rem;
+            color: #FF6B6B;
+            font-weight: bold;
+        }
+
+        /* 战力检测互动区 */
+        .power-check-section {
+            background: linear-gradient(135deg, rgba(60, 30, 90, 0.7) 0%, rgba(30, 30, 90, 0.7) 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            border: 2px solid rgba(135, 206, 235, 0.5);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #87CEEB;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(135, 206, 235, 0.5);
+        }
+
+        .power-input-container {
+            margin-bottom: 30px;
+        }
+
+        .power-input {
+            width: 300px;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            border: 2px solid #87CEEB;
+            border-radius: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .power-input:focus {
+            border-color: #FFD700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .check-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+
+        .check-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .result-container {
+            margin-top: 30px;
+            min-height: 100px;
+        }
+
+        .identity-result {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FFD700, #FF6B6B, #87CEEB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .identity-desc {
+            font-size: 1.2rem;
+            color: #87CEEB;
+            margin-top: 10px;
+        }
+
+        /* 招募要求和福利 */
+        .requirements-section, .benefits-section {
+            background: linear-gradient(135deg, rgba(60, 30, 90, 0.6) 0%, rgba(30, 30, 90, 0.6) 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .req-list, .benefit-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .req-list li, .benefit-list li {
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border-left: 4px solid #FFD700;
+            transition: all 0.3s ease;
+        }
+
+        .req-list li:hover, .benefit-list li:hover {
+            transform: translateX(10px);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        /* 联系方式 */
+        .contact-section {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.2) 100%);
+            border-radius: 20px;
+            border: 2px solid #FFD700;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.6);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .org-name {
+                font-size: 2.5rem;
+            }
+
+            .org-slogan {
+                font-size: 1.2rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .power-input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .check-btn {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .identity-result {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* 忍术特效 */
+        .jutsu-effect {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: jutsu-explode 1s ease-out forwards;
+        }
+
+        @keyframes jutsu-explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-container"></div>
+
+    <div class="main-container">
+        <!-- 顶部横幅 -->
+        <header class="header">
+            <img src="images/org-avatar.png" alt="仙阁" class="org-avatar">
+            <h1 class="org-name">🍃 仙阁 🍃</h1>
+            <p class="org-slogan">忍道永恒，仙阁有你</p>
+        </header>
+
+        <!-- 组织信息 -->
+        <div class="info-grid">
+            <div class="info-card leader-card">
+                <h2 class="card-title">👑 首领信息</h2>
+                <div class="card-content">
+                    <img src="images/leader-avatar.png" alt="水月" class="leader-avatar">
+                    <div class="leader-name">水月</div>
+                    <div class="leader-power">⚔️ 战力：780万</div>
+                    <div class="highlight">🏆 本服第一</div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h2 class="card-title">🏰 组织实力</h2>
+                <div class="card-content">
+                    <div>⚔️ 组织战力：<span class="highlight">17000万</span></div>
+                    <div>🏆 本服排名：<span class="highlight">第1名</span></div>
+                    <div>🌍 战区排名：<span class="highlight">第7名</span></div>
+                    <div>👥 成员：<span class="highlight">25/30</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 战力检测互动区 -->
+        <div class="power-check-section">
+            <h2 class="section-title">🔮 检测你的忍道身份</h2>
+            <div class="power-input-container">
+                <input type="number" class="power-input" id="powerInput" placeholder="输入你的战力（万）">
+                <button class="check-btn" onclick="checkIdentity()">🔍 检测身份</button>
+            </div>
+            <div class="result-container" id="resultContainer"></div>
+        </div>
+
+        <!-- 招募要求 -->
+        <div class="requirements-section">
+            <h2 class="section-title">📜 招募要求</h2>
+            <ul class="req-list">
+                <li>⚔️ 战力要求：<span class="highlight">500万以上</span></li>
+                <li>🔥 活跃要求：<span class="highlight">每日活跃玩家</span></li>
+                <li>🎯 参与要求：<span class="highlight">必须参加组织活动</span></li>
+                <li>💪 团队精神：<span class="highlight">有团队意识，配合组织战</span></li>
+            </ul>
+        </div>
+
+        <!-- 组织福利 -->
+        <div class="benefits-section">
+            <h2 class="section-title">🎁 组织福利</h2>
+            <ul class="benefit-list">
+                <li>📚 <span class="highlight">战力活动攻略</span> - 老玩家分享经验</li>
+                <li>🎁 <span class="highlight">不定时发放福利</span> - 组织活动奖励</li>
+                <li>🤝 <span class="highlight">老带新指导</span> - 快速提升战力</li>
+                <li>⚔️ <span class="highlight">组织战奖励</span> - 丰厚战利品</li>
+                <li>🏆 <span class="highlight">排名奖励</span> - 本服第一组织福利</li>
+            </ul>
+        </div>
+
+        <!-- 联系方式 -->
+        <div class="contact-section">
+            <h2 class="section-title">📞 加入仙阁</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px; color: #87CEEB;">
+                符合条件？立即联系加入我们！
+            </p>
+            <button class="contact-btn" onclick="showQQ()">📱 QQ联系</button>
+            <a href="#" class="contact-btn">🎮 游戏内搜索</a>
+        </div>
+    </div>
+
+    <script>
+        // 创建查克拉粒子
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const colors = ['#FFD700', '#87CEEB', '#FF6B6B', '#9370DB', '#00CED1'];
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'chakra-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 10 + 5) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // 身份检测
+        function checkIdentity() {
+            const power = parseFloat(document.getElementById('powerInput').value);
+            const resultContainer = document.getElementById('resultContainer');
+            
+            if (isNaN(power) || power < 0) {
+                resultContainer.innerHTML = '<p style="color: #FF6B6B;">请输入有效的战力数值！</p>';
+                return;
+            }
+
+            let identity = '';
+            let description = '';
+            let color = '';
+
+            if (power < 400) {
+                identity = '🌱 下忍学徒';
+                description = '继续努力，未来的忍者！';
+                color = '#87CEEB';
+            } else if (power >= 400 && power < 500) {
+                identity = '⚔️ 中忍精英';
+                description = '实力不错，继续提升！';
+                color = '#9370DB';
+            } else if (power >= 500 && power < 600) {
+                identity = '🔥 上忍强者';
+                description = '达到招募标准，欢迎加入！';
+                color = '#FFD700';
+            } else if (power >= 600 && power < 650) {
+                identity = '🌙 特别上忍';
+                description = '精英中的精英，组织需要你！';
+                color = '#FFA500';
+            } else if (power >= 650 && power < 700) {
+                identity = '🗡️ 暗部精英';
+                description = '顶尖强者，战区主力！';
+                color = '#FF6B6B';
+            } else if (power >= 700 && power < 750) {
+                identity = '⚡ 影级强者';
+                description = '传说级别的存在！';
+                color = '#FF4500';
+            } else {
+                identity = '👑 传说忍者';
+                description = '超越影级的存在，忍界巅峰！';
+                color = '#FF0000';
+            }
+
+            resultContainer.innerHTML = `
+                <div class="identity-result" style="color: ${color};">${identity}</div>
+                <div class="identity-desc">${description}</div>
+            `;
+
+            // 创建忍术特效
+            createJutsuEffect();
+        }
+
+        // 忍术特效
+        function createJutsuEffect() {
+            const effect = document.createElement('div');
+            effect.className = 'jutsu-effect';
+            effect.innerHTML = '💥';
+            effect.style.left = '50%';
+            effect.style.top = '50%';
+            effect.style.fontSize = '100px';
+            effect.style.transform = 'translate(-50%, -50%)';
+            document.body.appendChild(effect);
+            
+            setTimeout(() => effect.remove(), 1000);
+        }
+
+        // 页面加载时创建粒子
+        window.onload = createParticles;
+
+        // 支持回车键检测
+        document.getElementById('powerInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkIdentity();
+            }
+        });
+
+        // 显示QQ号
+        function showQQ() {
+            alert('QQ号：3308804688\n\n欢迎加入仙阁！');
+        }
+    </script>
+</body>
+</html>
